@@ -95,3 +95,35 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+## Auth Feature Dependencies
+
+Install the following packages to enable the authentication feature:
+
+- `@react-native-google-signin/google-signin`
+- `zustand`
+- `zustand-middleware`
+- `react-native-mmkv`
+- `@react-navigation/native`
+- `@react-navigation/native-stack`
+- `react-native-screens`
+- `react-native-safe-area-context`
+- `react-native-keychain`
+- `react-native-dotenv`
+
+```sh
+npm i @react-native-google-signin/google-signin zustand zustand-middleware react-native-mmkv \
+	@react-navigation/native @react-navigation/native-stack
+# RN CLI linking as usual; then:
+cd ios && pod install && cd ..
+```
+
+## Environment Variables
+
+Copy `.env.example` to `.env` and populate the values with the credentials for each environment:
+
+```sh
+cp .env.example .env
+```
+
+These values are loaded via `@env` using `react-native-dotenv`.
